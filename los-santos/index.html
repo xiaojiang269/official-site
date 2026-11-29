@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0c">
+<title>SUNSHINE CITY · WEB</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1410'/%3E%3Ctext x='16' y='23' font-size='22' text-anchor='middle' fill='%238fe89b'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<style>
+#modeSelect{position:fixed;inset:0;z-index:88;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 22%,#182a1c 0%,#0a110d 55%,#040604 100%)}
+.ms-veil{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.ms-inner{position:relative;z-index:2;width:min(1040px,92vw);max-height:94vh;overflow:auto;padding:10px 2px}
+.ms-head{text-align:center;margin-bottom:26px}
+.ms-sup{font-size:10px;letter-spacing:5px;color:#7f9284;margin-bottom:12px}
+.ms-head h1{font-size:clamp(24px,3.6vw,40px);font-weight:800;letter-spacing:8px;color:#f0fff3}
+.ms-head p{font-size:12px;color:#8b9d90;letter-spacing:3px;margin-top:10px}
+.ms-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ms-card{position:relative;text-align:left;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.12);background:rgba(12,20,15,.72);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;color:#eef3ee;display:block}
+.ms-card:hover{transform:translateY(-4px);border-color:rgba(124,232,135,.55);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(124,232,135,.2)}
+.ms-thumb{position:relative;height:150px;overflow:hidden}
+.ms-card.story .ms-thumb{background-color:#e79b60;background-image:radial-gradient(circle at 70% 40%,rgba(255,246,214,.98) 0 22px,rgba(255,210,150,.42) 23px 62px,rgba(255,190,120,0) 74px),linear-gradient(180deg,rgba(20,14,12,0),rgba(18,12,10,.9) 78%),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(#1b1512,#1b1512),linear-gradient(180deg,#f6c98e,#e08a54 34%,#8f5252 66%,#3a2b2f 100%);background-repeat:no-repeat;background-position:center,center,4% 100%,11% 100%,17% 100%,23% 100%,31% 100%,40% 100%,48% 100%,58% 100%,68% 100%,78% 100%,88% 100%,center;background-size:auto,auto,26px 58px,18px 92px,22px 70px,30px 112px,20px 64px,34px 138px,26px 88px,22px 116px,30px 72px,24px 100px,18px 54px,auto}
+.ms-card.sandbox .ms-thumb{background-color:#12314c;background-image:radial-gradient(circle at 22% 26%,rgba(232,248,255,.95) 0 2px,rgba(255,255,255,0) 3px),radial-gradient(circle at 36% 12%,rgba(232,248,255,.9) 0 1.5px,rgba(255,255,255,0) 3px),radial-gradient(circle at 82% 18%,rgba(232,248,255,.9) 0 1.5px,rgba(255,255,255,0) 3px),linear-gradient(180deg,rgba(10,20,32,0),rgba(6,12,20,.92) 80%),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(#050a11,#050a11),linear-gradient(180deg,#0b1830,#123a5c 36%,#0d2436 68%,#060f18 100%);background-repeat:no-repeat;background-position:center,center,center,center,4% 100%,10% 100%,16% 100%,23% 100%,31% 100%,40% 100%,49% 100%,58% 100%,69% 100%,80% 100%,center;background-size:auto,auto,auto,auto,24px 66px,18px 104px,28px 78px,20px 132px,34px 92px,22px 118px,30px 82px,26px 146px,20px 70px,18px 96px,auto}
+.ms-thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(0,0,0,.45),rgba(0,0,0,0) 62%)}
+.ms-thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,6,.8),rgba(4,8,6,0) 55%)}
+.ms-badge{position:absolute;left:12px;top:12px;z-index:3;font-size:9px;letter-spacing:2px;padding:4px 8px;border-radius:3px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);color:#eafff0}
+.ms-body{padding:16px 18px 18px}
+.ms-body h2{display:inline-block;font-size:21px;font-weight:800;letter-spacing:2px}
+.ms-body em{display:block;font-style:normal;font-size:9px;letter-spacing:3px;color:#7f9284;margin-top:6px}
+.ms-body p{font-size:12.5px;line-height:1.75;color:#adbdb1;margin-top:12px}
+.ms-body ul{margin-top:12px;padding-left:0;list-style:none;font-size:12px;color:#93a597;line-height:1.9}
+.ms-body li::before{content:"— ";color:#5d7a63}
+.ms-go{display:inline-block;margin-top:16px;padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:2px}
+.ms-card.story .ms-go{background:linear-gradient(160deg,#f3b96f,#c9772f);color:#1a0f05}
+.ms-card.sandbox .ms-go{background:linear-gradient(160deg,#79d6ff,#2a86c4);color:#031018}
+.ms-foot{text-align:center;font-size:11px;color:#5d6f61;margin-top:22px;letter-spacing:1px;line-height:1.9}
+.ms-foot b{color:#9fe8ac}
+@media (max-width:760px){.ms-cards{grid-template-columns:1fr;gap:14px}.ms-thumb{height:96px}.ms-head{margin-bottom:16px}}
+.mode-badge{margin-top:4px;display:inline-block;font-size:9px;letter-spacing:2px;padding:3px 8px;border-radius:3px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.16);color:#b9d6c0}
+.mode-badge.sandbox{color:#bfe6ff;border-color:rgba(121,214,255,.5);background:rgba(10,40,60,.55)}
+#sandboxMenu{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;width:230px;padding:14px;border-radius:12px;background:rgba(8,14,11,.9);border:1px solid rgba(121,214,255,.3);box-shadow:0 16px 40px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.sb-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sb-head b{font-size:12px;letter-spacing:2px;color:#bfe6ff}
+.sb-head span{font-size:9px;color:#6f8272}
+.sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sb-grid button{padding:8px 6px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e8f4ff;cursor:pointer;transition:.15s;text-align:left}
+.sb-grid button:hover{background:rgba(121,214,255,.18);border-color:rgba(121,214,255,.5)}
+.sb-grid button b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.5px}
+.sb-grid button em{display:block;font-style:normal;font-size:9px;color:#7d93a1;margin-top:3px}
+.sb-tip{margin-top:10px;font-size:9.5px;color:#5d6f61;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="scene"></canvas>
+<div id="loading">
+<div class="load-inner">
+<div class="logo">
+<div class="logo-badge">SC</div>
+<div class="logo-text"><span>SUNSHINE CITY</span><em>PC WEB EDITION</em></div>
+</div>
+<div class="load-bar"><i id="loadFill"></i></div>
+<div class="load-meta"><span id="loadText">正在生成城市…</span><span id="loadPct">0%</span></div>
+<div class="load-tip" id="loadTip">提示：按 F 上下车，Shift 在车里是手刹、在路面上是疾跑，Q 打开手机，V 打开沙盒菜单。</div>
+<button id="loadStart" class="btn primary hidden">进入阳光城</button>
+<div class="load-foot">原创程序化城市引擎 · 全部美术资源程序化生成，引擎走国内镜像</div>
+</div>
+</div>
+<div id="modeSelect" class="modesel hidden">
+<div class="ms-veil"></div>
+<div class="ms-inner">
+<div class="ms-head">
+<div class="ms-sup">SUNSHINE CITY · PC WEB EDITION</div>
+<h1>选择你的阳光城</h1>
+<p>同一个城市，两种活法</p>
+</div>
+<div class="ms-cards">
+<button class="ms-card story" data-mode="story">
+<div class="ms-thumb"><span class="ms-badge">STORY</span></div>
+<div class="ms-body">
+<h2>故事模式</h2>
+<em>STORY MODE</em>
+<p>从零开始闯荡阳光城，跟着五段主线任务赚到第一桶金：开车送货、偷车交差、惹事甩警察、限时抢救、报废警车。</p>
+<ul><li>5 段主线任务链</li><li>任务奖励与通缉升级</li><li>进度自动存档、可续档</li></ul>
+<span class="ms-go">开始剧情</span>
+</div>
+</button>
+<button class="ms-card sandbox" data-mode="sandbox">
+<div class="ms-thumb"><span class="ms-badge">FREE ROAM</span></div>
+<div class="ms-body">
+<h2>沙盒模式</h2>
+<em>SANDBOX · FREE ROAM</em>
+<p>不接任务，整座城市随你折腾：满钱包、满护甲、随时刷车、一键清通缉、随便传送到城市任何一角。</p>
+<ul><li>全部车辆即时生成</li><li>V 键呼出沙盒菜单</li><li>无任务束缚、无强制剧情</li></ul>
+<span class="ms-go">自由探索</span>
+</div>
+</button>
+</div>
+<div class="ms-foot"><b>V</b> 沙盒菜单 &nbsp;·&nbsp; <b>Q</b> 手机 &nbsp;·&nbsp; <b>F</b> 上下车 &nbsp;·&nbsp; 存档堂记模式与沙盒模式分别保存</div>
+</div>
+</div>
+<div id="sandboxMenu" class="sandbox hidden">
+<div class="sb-head"><b>沙盒菜单</b><span>V 关闭</span></div>
+<div class="sb-grid">
+<button data-sb="heal"><b>回满血/甲</b><em>立即生效</em></button>
+<button data-sb="clear"><b>清空通缉</b><em>警车撤离</em></button>
+<button data-sb="spawnsports"><b>刷一辆跑车</b><em>停在身前</em></button>
+<button data-sb="spawnpolice"><b>刷一辆警车</b><em>会引来通缉</em></button>
+<button data-sb="money"><b>+$10,000</b><em>钱包充值</em></button>
+<button data-sb="tp_downtown"><b>传送市中心</b><em>高楼区</em></button>
+<button data-sb="tp_docks"><b>传送港口</b><em>仓库区</em></button>
+<button data-sb="tp_beach"><b>传送海滩</b><em>西海岸</em></button>
+</div>
+<div class="sb-tip">沙盒模式不受任务限制，随便玩</div>
+</div>
+<div id="hud" class="hidden">
+<div class="hud-tl">
+<div id="money" class="money">$0</div>
+<div id="modeBadge" class="mode-badge">故事模式</div>
+<div id="wanted" class="wanted"></div>
+<div id="weapon" class="weapon">手枪</div>
+</div>
+<div class="hud-tr">
+<div id="clock" class="clock">18:20</div>
+<div id="fps" class="fps"></div>
+</div>
+<div class="hud-bl">
+<div class="bar-row">
+<div class="bar health"><i id="healthFill"></i></div>
+<div class="bar armor"><i id="armorFill"></i></div>
+</div>
+<div class="radar-wrap">
+<canvas id="radar" width="340" height="340"></canvas>
+<div class="radar-ring"></div>
+</div>
+<div id="street" class="street">OCEAN DRIVE</div>
+</div>
+<div id="mission" class="mission hidden">
+<div class="mission-tag">当前任务</div>
+<div id="missionTitle" class="mission-title">—</div>
+<div id="missionDesc" class="mission-desc">—</div>
+<div id="missionObj" class="mission-obj"></div>
+</div>
+<div id="notifs" class="notifs"></div>
+<div id="prompt" class="prompt"></div>
+<div id="crosshair" class="crosshair hidden"></div>
+<div id="speedo" class="speedo hidden"><b id="speedVal">0</b><span>KM/H</span></div>
+</div>
+<div id="phone" class="phone hidden">
+<div class="phone-screen">
+<div class="phone-top"><span id="phoneTime">18:20</span><span id="phoneMoney">$0</span></div>
+<div class="phone-grid">
+<button data-act="save"><b>存档</b><em>保存进度</em></button>
+<button data-act="load"><b>读档</b><em>恢复进度</em></button>
+<button data-act="reset"><b>重生</b><em>回到安全点</em></button>
+<button data-act="settings"><b>设置</b><em>画质 / 音效</em></button>
+<button data-act="help"><b>帮助</b><em>操作说明</em></button>
+<button data-act="close"><b>关闭</b><em>继续游戏</em></button>
+</div>
+<div id="phonePanel" class="phone-panel hidden"></div>
+</div>
+</div>
+<div id="pause" class="overlay hidden">
+<div class="overlay-card">
+<h2>暂停</h2>
+<p>阳光城的交通还在继续。</p>
+<div class="row">
+<button class="btn" data-act="resume">继续</button>
+<button class="btn" data-act="save">存档</button>
+<button class="btn" data-act="reload">重载游戏</button>
+</div>
+</div>
+</div>
+<div id="result" class="overlay result hidden">
+<div class="result-card">
+<h1 id="resultTitle">BUSTED</h1>
+<p id="resultSub">你被警察逮住了</p>
+<div id="resultLoss" class="result-loss"></div>
+<button id="resultOk" class="btn primary">继续</button>
+</div>
+</div>
+<div id="touch" class="touch hidden">
+<div id="stick" class="stick"><i id="stickKnob"></i></div>
+<div class="touch-right">
+<button class="tbtn big" data-t="fire">射击</button>
+<button class="tbtn" data-t="brake">手刹</button>
+<button class="tbtn" data-t="enter">F</button>
+<button class="tbtn small" data-t="phone">≡</button>
+<button class="tbtn small" data-t="cam">视角</button>
+<button class="tbtn small" data-t="sandbox">沙盒</button>
+</div>
+</div>
+<div id="hintRotate" class="hint-rotate hidden">请横屏体验</div>
+</div>
+<script>
+(function () {
+var ENGINE = [
+'js/three.min.js',
+'https://cdn.staticfile.org/three.js/0.150.1/three.min.js',
+'https://lib.baomitu.com/three.js/0.150.1/three.min.js',
+'https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js'
+];
+var GAME = ['js/util.js','js/textures.js','js/world.js','js/vehicle.js','js/character.js',
+'js/props.js','js/police.js','js/traffic.js','js/hud.js','js/missions.js','js/save.js',
+'js/input.js','js/main.js'];
+var textEl = document.getElementById('loadText');
+function load(src) {
+return new Promise(function (res, rej) {
+var s = document.createElement('script');
+s.src = src; s.async = false;
+s.onload = res; s.onerror = function () { rej(new Error(src)); };
+document.head.appendChild(s);
+});
+}
+(async function () {
+var ok = false;
+for (var i = 0; i < ENGINE.length; i++) {
+if (i > 0 && textEl) textEl.textContent = '正在从国内镜像载入引擎…';
+try { await load(ENGINE[i]); if (typeof THREE !== 'undefined') { ok = true; break; } } catch (e) {}
+}
+if (!ok) {
+if (textEl) textEl.textContent = '引擎加载失败，请检查网络后刷新';
+return;
+}
+if (textEl) textEl.textContent = '正在装配世界…';
+for (var j = 0; j < GAME.length; j++) {
+try { await load(GAME[j]); } catch (e) { console.error('载入失败', GAME[j]); }
+}
+})();
+})();
+</script>
+</body>
+</html>
