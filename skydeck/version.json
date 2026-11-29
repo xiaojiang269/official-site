@@ -1,9 +1,9 @@
 {
   "product": "SkyDeck EFB",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "build": "2026.11.29",
   "page": "https://xiaojiang269.github.io/official-site/skydeck/",
-  "windows": "https://aka.doubaocdn.com/s/OYY5pHK8uY",
-  "android": "https://aka.doubaocdn.com/s/xBzNhViXjO",
-  "notes": "全球机场、航空公司、机型搜索选择；选定后计算航路；飞行简报可直接编辑"
+  "windows": "https://aka.doubaocdn.com/s/3SYMUGZ9Ht",
+  "android": "https://aka.doubaocdn.com/s/V4moPwQDXj",
+  "notes": "修复全球机场飞航班板块崩溃；飞行简报可直接编辑；内置更新检查"
 }
