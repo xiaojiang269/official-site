@@ -1,6 +1,10 @@
 /* SkyDeck EFB — remote update check */
 (function () {
-  if (window.SKY_PLATFORM === "web") return;
+  if (window.SKY_PLATFORM === "web") {
+    window.SKY_VERSION = '1.2.4';
+    window.SKY_UPDATER = { check: async function () { return { ok: true, update: false, web: true }; }, version: function () { return '1.2.4'; } };
+    return;
+  }
   window.SKY_VERSION = '1.2.4';
   var MANIFEST = 'https://xiaojiang269.github.io/official-site/skydeck/version.json';
   var current = function () { return window.SKY_VERSION || '1.2.4'; };
