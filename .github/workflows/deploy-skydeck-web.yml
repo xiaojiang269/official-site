@@ -1,0 +1,37 @@
+name: Deploy SkyDeck Web
+
+on:
+  push:
+    paths:
+      - '.deploy/skydeck-web-trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skydeck-web
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download SkyDeck web bundle
+        run: |
+          curl -fsSL 'https://aka.doubaocdn.com/s/UDCC7z3TJB' -o /tmp/skydeck-web.zip
+          rm -rf skydeck/app
+          mkdir -p skydeck/app
+          unzip -q /tmp/skydeck-web.zip -d skydeck/app
+      - name: Commit web build
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A skydeck/app
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+          else
+            git commit -m 'Deploy SkyDeck EFB web 1.2.4'
+            git push
+          fi
