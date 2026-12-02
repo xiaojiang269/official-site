@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download SkyDeck web bundle
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/DDkca2N29Q' -o /tmp/skydeck-web.zip
+          curl -fsSL 'https://aka.doubaocdn.com/s/ETvt7z3tyJ' -o /tmp/skydeck-web.zip
           rm -rf skydeck/app
           mkdir -p skydeck/app
           unzip -q /tmp/skydeck-web.zip -d skydeck/app
